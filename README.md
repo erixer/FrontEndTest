@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# User Operations Workspace
 
-## Getting Started
+A modern, responsive workspace for managing user activities, posts, and tasks. Built with Next.js 14+, TypeScript, and Tailwind CSS.
 
-First, run the development server:
+## Features
 
+- **Users List Dashboard**: View all users with integrated activity signals (posts, completed/pending todos).
+- **Advanced Filtering**: Search by name or email, and sort by various criteria.
+- **Responsive Design**: Optimized experience for both desktop (table view) and mobile (card view).
+- **User Details**: Comprehensive view of user information, company details, address, posts, and tasks.
+- **Robust State Management**: Caching and data fetching powered by React Query.
+- **Clean UI**: Built with a minimal, modern aesthetic using Tailwind CSS.
+- **Testing**: Unit and integration tests using Jest and React Testing Library.
+
+## Tech Stack
+
+- **Framework**: [Next.js](https://nextjs.org/) (App Router)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **Data Fetching**: [React Query](https://tanstack.com/query/latest)
+- **Icons**: [Lucide React](https://lucide.dev/)
+- **Testing**: [Jest](https://jestjs.io/) & [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/)
+
+## Installation
+
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Run the development server:
+   ```bash
+   npm run dev
+   ```
+
+4. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Running Tests
+
+To run the test suite:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm test
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+To run tests in watch mode:
+```bash
+npm run test:watch
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Architecture Decisions
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **React Query**: Chosen for its excellent caching mechanisms, automatic loading/error states, and simplified data synchronization.
+- **App Router**: Utilized for modern Next.js features like Server Components (where applicable), built-in SEO support, and cleaner routing structure.
+- **MSW (Mock Service Worker)**: Used for testing to mock API responses at the network level, providing a more realistic testing environment.
 
-## Learn More
+## Potential Improvements
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [ ] Dark mode support.
+- [ ] Pagination or Infinite Scroll for large user lists.
+- [ ] Debounced search for better performance.
+- [ ] More granular filtering (e.g., filter by city or company).
+- [ ] E2E testing with Playwright.
